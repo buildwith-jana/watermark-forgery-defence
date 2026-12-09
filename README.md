@@ -2,10 +2,7 @@
 
 **M.Tech Dissertation — Preliminary (Phase I) Work**
 
-- **Author:** Chikka Srujanavani (P25IS004)
-- **Supervisor:** Dr. Sankita J. Patel
-- **Department:** Computer Science and Engineering, Specialization in Information Security and Privacy
-- **Institute:** Sardar Vallabhbhai National Institute of Technology (SVNIT), Surat
+- **Author:** Chikka Srujanavani 
 - **Session:** 2026–2027
 
 ---
