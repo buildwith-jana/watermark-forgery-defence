@@ -1,0 +1,7 @@
+numpy
+scipy
+opencv-python
+imageio
+imageio-ffmpeg
+# GPU-only, for the VideoSeal embedding/extraction experiment (run on Colab/Kaggle):
+#   pip install git+https://github.com/facebookresearch/videoseal

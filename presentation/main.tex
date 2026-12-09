@@ -1,0 +1,415 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+%================================================
+% THEME AND APPEARANCE
+%================================================
+\usetheme{Madrid}
+\usecolortheme{default}
+
+%================================================
+% PACKAGES
+%================================================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multicol}
+\usepackage{ragged2e}
+\usepackage{tabularx}
+\usepackage{array}
+
+%================================================
+% PRESENTATION DETAILS
+%================================================
+\title[Dissertation Preliminary Presentation]
+{A Content-Bound Cryptographic Defence Against Watermark Forgery in Deep-Learning-Based Video Watermarking}
+
+\subtitle{M.~Tech.\ Dissertation Preliminary Presentation}
+
+\author[Chikka Srujanavani]{Chikka Srujanavani (P25IS004)}
+
+\institute[SVNIT, Surat]{
+Supervisor: Dr.~Sankita J.~Patel\\[4pt]
+M.~Tech., Department of Computer Science \& Engineering\\
+Specialization in Information Security and Privacy\\
+SVNIT, Surat
+}
+
+\date{December 7, 2026}
+
+\titlegraphic{
+    \vspace{-0.15cm}
+    \includegraphics[height=1.25cm]{svnit_logo.png}
+}
+
+%================================================
+% GENERAL FORMATTING
+%================================================
+\setbeamertemplate{navigation symbols}{}
+\renewcommand{\arraystretch}{1.3}
+
+%================================================
+% DOCUMENT
+%================================================
+\begin{document}
+
+%------------------------------------------------
+% TITLE SLIDE
+%------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%------------------------------------------------
+% OUTLINE
+%------------------------------------------------
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+%================================================
+% 1. BACKGROUND
+%================================================
+\section{Background}
+
+\begin{frame}{Background}
+    \begin{itemize}
+        \setlength{\itemsep}{10pt}
+        \item \textbf{Domain:} securing AI-generated video through digital watermarking.
+        \item Generative models now produce highly realistic videos, enabling disinformation, impersonation and copyright misuse.
+        \item \textbf{Provenance} --- knowing where a video came from --- is a key security need.
+        \item Invisible watermarking embeds a hidden mark so a video's origin can later be verified.
+        \item \textbf{Motivation:} the watermark must be not only robust but \emph{secure} against a deliberate attacker.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Background: Research Context}
+    \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item \textbf{Deep-learning} video watermarks (e.g.\ VideoSeal) give high capacity and robustness by \emph{learning} how to embed and extract the mark.
+        \item Four requirements: imperceptibility, robustness, capacity, \textbf{security}.
+        \item Recent security research shows the main threat has shifted from \textbf{removal} (erasing the mark) to \textbf{forgery} (placing a valid mark on content that was never watermarked).
+        \item Forgery causes \textbf{false attribution} --- an innocent owner blamed for fake or harmful video.
+    \end{itemize}
+\end{frame}
+
+%================================================
+% 2. CURRENT STATE-OF-THE-ART
+%================================================
+\section{Current State-of-the-Art}
+
+\begin{frame}{Current State-of-the-Art: Summary}
+    \begin{itemize}
+        \setlength{\itemsep}{10pt}
+        \item \textbf{Traditional watermarking:} hand-designed transforms (DCT, DWT, SVD); light but fixed, content-agnostic.
+        \item \textbf{Deep-learning watermarking:} HiDDeN, StegaStamp (images), VideoSeal (video) --- learned, adaptive, high capacity.
+        \item \textbf{Attacks:} removal via regeneration; \textbf{forgery} via WMCopier and one-shot WmForger.
+        \item \textbf{VideoMarkBench (2025):} first benchmark of DL \emph{video} watermarks --- finds them highly vulnerable to forgery, and proposes \emph{no} defence.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparative Summary of Existing Research}
+    \scriptsize
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.6}
+        \begin{tabularx}{\textwidth}{
+            >{\raggedright\arraybackslash}p{2.3cm}
+            >{\raggedright\arraybackslash}p{2.2cm}
+            >{\raggedright\arraybackslash}X
+            >{\raggedright\arraybackslash}X }
+            \toprule
+            \textbf{Reference} & \textbf{Method} & \textbf{Key Findings} & \textbf{Limitations} \\
+            \midrule
+            Jiang et al.\ (2025) & VideoMarkBench & DL video watermarks are easily forged; frame aggregation is weak & No defence proposed \\
+            Gesny \& Giboulot (2026) & Classical vs.\ DL security & Classical scheme more secure than DL under adaptive attack & Images; removal only \\
+            Zhou et al.\ (2025) & MetaSeal & Content-dependent, signed watermark resists forgery & Images only \\
+            Dong et al.\ (2025) & WMCopier & Forges watermarks onto arbitrary images (no-box) & Attack, not a defence \\
+            \bottomrule
+        \end{tabularx}
+        \caption{Comparison of existing approaches}
+    \end{table}
+\end{frame}
+
+%================================================
+% 3. RESEARCH QUESTIONS RAISED
+%================================================
+\section{Research Questions Raised}
+
+\begin{frame}{Research Questions Raised}
+    \begin{enumerate}
+        \setlength{\itemsep}{12pt}
+        \item RQ1: Are deep-learning \emph{video} watermarks vulnerable to forgery, and why?
+        \item RQ2: Can binding a watermark to its video content prevent forgery?
+        \item RQ3: Does such content binding withstand an \emph{adaptive} hash-collision attack?
+    \end{enumerate}
+    \vspace{0.3cm}
+    \textbf{Supporting References:}
+    \begin{itemize}
+        \item Jiang et al.\ (2025) --- VideoMarkBench
+        \item Zhou et al.\ (2025) --- MetaSeal
+    \end{itemize}
+\end{frame}
+
+%================================================
+% 4. RESEARCH GAPS
+%================================================
+\section{Research Gaps}
+
+\begin{frame}{Identified Research Gaps}
+    \begin{enumerate}
+        \setlength{\itemsep}{12pt}
+        \item \textbf{Gap 1:} No forgery defence exists for pre-trained, post-hoc deep-learning \emph{video} watermarks.
+        \item \textbf{Gap 2:} Detectors verify only that the bits are present --- not that the watermark \emph{belongs} to that video.
+        \item \textbf{Gap 3:} Content bindings are rarely tested against adaptive attacks (perceptual-hash collisions) on the binding itself.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Research Gaps: Supporting Literature}
+    \scriptsize
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.7}
+        \begin{tabularx}{\textwidth}{
+            >{\raggedright\arraybackslash}p{2.7cm}
+            >{\raggedright\arraybackslash}X
+            >{\raggedright\arraybackslash}X }
+            \toprule
+            \textbf{Reference} & \textbf{Limitation Identified} & \textbf{Research Gap} \\
+            \midrule
+            Jiang et al.\ (2025) & No defence for video forgery; aggregation weak & Gap 1, Gap 2 \\
+            Zhou et al.\ (2025); Arabi et al.\ (2025) & Content binding is image-only & Gap 1 (for video) \\
+            Struppek et al.\ (2022) & Perceptual hashes can be collided & Gap 3 \\
+            \bottomrule
+        \end{tabularx}
+    \end{table}
+\end{frame}
+
+%================================================
+% 5. RESEARCH QUESTIONS ADDRESSED AND MOTIVATION
+%================================================
+\section{Research Questions Addressed and Motivation}
+
+\begin{frame}{Selected Research Gap and Motivation}
+    \textbf{Selected Research Gap:}
+    \begin{itemize}
+        \item No forgery defence for pre-trained deep-learning \emph{video} watermarks that also resists hash-collision attacks (Gaps 1--3).
+    \end{itemize}
+    \vspace{0.4cm}
+    \textbf{Motivation:}
+    \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item Forgery enables \textbf{false attribution}, directly undermining provenance and trust.
+        \item Defences exist for images but \textbf{not} for video, despite video being a major AI-content risk.
+        \item A \emph{training-free} defence can protect existing, deployed models such as VideoSeal.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Research Questions Addressed}
+    \begin{itemize}
+        \setlength{\itemsep}{12pt}
+        \item RQ1: Can a content-bound, key-protected scheme stop forgery on a pre-trained DL video watermark?
+        \item RQ2: Does it resist a hash-collision attack while still accepting genuine videos after normal processing?
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Supporting References:} Jiang et al.\ (2025); Zhou et al.\ (2025); Struppek et al.\ (2022).
+\end{frame}
+
+%================================================
+% 6. OBJECTIVES
+%================================================
+\section{Objectives}
+
+\begin{frame}{Research Objectives}
+    The major objectives of the proposed dissertation are:
+    \begin{enumerate}
+        \setlength{\itemsep}{12pt}
+        \item Design a \textbf{training-free, content-bound, key-protected} watermarking scheme for a pre-trained video watermark (VideoSeal).
+        \item Demonstrate the \textbf{hash-collision forgery attack} and the proposed defence on a real AI-generated video.
+        \item Evaluate \textbf{security} (forgery success), \textbf{usability} (robustness to benign edits), and plan the full evaluation under VideoMarkBench, WMCopier and WmForger.
+    \end{enumerate}
+\end{frame}
+
+%================================================
+% 7. PROBLEM STATEMENT
+%================================================
+\section{Problem Statement}
+
+\begin{frame}{Problem Statement}
+    \textbf{Problem Definition:} make a pre-trained deep-learning video watermark resistant to forgery by binding each watermark to its video content and to a secret key.
+    \vspace{0.3cm}
+    \textbf{Problem Components:}
+    \begin{itemize}
+        \setlength{\itemsep}{8pt}
+        \item \textbf{Input:} a video and the owner's secret key.
+        \item \textbf{Output:} a watermarked video whose mark verifies \emph{only} on that content; verifier returns accept/reject.
+        \item \textbf{Constraints:} training-free; attacker knows the method but not the key (Kerckhoffs); robust to normal processing.
+        \item \textbf{Scope:} post-hoc DL video watermarking (VideoSeal); forgery threats --- collision, transplant, splicing.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Formal Problem Definition}
+    \begin{block}{Message construction (per video segment)}
+        \[
+        m = \big[\; h(x)\;\|\;\text{id}\;\|\;\mathrm{HMAC}_k\big(h(x)\,\|\,\text{id}\,\|\,\text{seg}\big)\;\|\;\text{ECC}\;\big]
+        \]
+        where $x$ is a segment, $h(\cdot)$ a perceptual-hash fingerprint, and $k$ the secret key.
+    \end{block}
+    \begin{block}{Verification}
+        Accept a suspect video $x'$ iff, across ordered segments, the tag is valid \textbf{and}
+        \[
+        \mathrm{Hamming}\big(h(x'),\, h_{\text{stored}}\big)\;\le\;\tau .
+        \]
+        A forger lacking $k$ cannot fabricate a tag; a copied mark fails the fingerprint check.
+    \end{block}
+\end{frame}
+
+%================================================
+% 8. METHODOLOGY OF EVALUATION
+%================================================
+\section{Methodology of Evaluation}
+
+\begin{frame}{Proposed Methodology}
+    \begin{columns}
+    \begin{column}{0.5\textwidth}
+    \footnotesize
+    \begin{enumerate}
+        \setlength{\itemsep}{6pt}
+        \item Split video into short segments.
+        \item Compute a content fingerprint (perceptual hash).
+        \item Build the keyed message (fingerprint + owner + HMAC tag + ECC).
+        \item Embed it with pre-trained VideoSeal.
+        \item Verify: tag + fingerprint match + temporal order.
+        \item Attack \& evaluate (collision, transplant).
+    \end{enumerate}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{pipeline.png}
+            \caption{\scriptsize Content-bound, key-protected watermark pipeline}
+        \end{figure}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Evaluation Setup}
+    \begin{itemize}
+        \setlength{\itemsep}{9pt}
+        \item \textbf{Datasets:} VideoMarkData (AI videos --- SVD, Sora, Hunyuan) and Kinetics-400; demonstration on a real Hunyuan clip.
+        \item \textbf{Tools:} Python, PyTorch, OpenCV, VideoSeal; Google Colab GPU.
+        \item \textbf{Metrics:} forgery success rate, bit accuracy, PSNR / SSIM, Hamming distance.
+        \item \textbf{Baselines:} keyless content binding (now); WMCopier, WmForger and VideoMarkBench attacks (planned).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Preliminary Results (on a real AI video)}
+    \begin{columns}
+    \begin{column}{0.46\textwidth}
+    \footnotesize
+    \textbf{Deep-learning watermark (VideoSeal):}
+    \begin{itemize}
+        \item Bit accuracy \textbf{0.996}
+        \item PSNR \textbf{49.6 dB}, SSIM \textbf{0.997} (invisible)
+    \end{itemize}
+    \vspace{0.2cm}
+    \textbf{Hash-collision forgery defence:}
+    \begin{itemize}
+        \item Keyless binding: forged \textbf{100\%}
+        \item Keyed binding: forged \textbf{0\%} (blocked)
+        \item Genuine video still accepted after JPEG, noise, blur, resize, frame-drop
+    \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+        \begin{figure}
+            \centering
+            \includegraphics[width=\textwidth]{results.png}
+            \caption{\scriptsize Security, usability, separation and threshold (30 trials)}
+        \end{figure}
+    \end{column}
+    \end{columns}
+\end{frame}
+
+%================================================
+% 9. RESEARCH PLAN
+%================================================
+\section{Research Plan}
+
+\begin{frame}{Research Plan and Progress}
+    \scriptsize
+    \begin{table}
+        \centering
+        \renewcommand{\arraystretch}{1.5}
+        \begin{tabularx}{\textwidth}{
+            >{\centering\arraybackslash}p{1.0cm}
+            >{\raggedright\arraybackslash}X
+            >{\centering\arraybackslash}p{2.5cm} }
+            \toprule
+            \textbf{Index} & \textbf{Research Activity} & \textbf{Status} \\
+            \midrule
+            1 & Literature review & Completed \\
+            2 & Identification of research gaps & Completed \\
+            3 & Problem formulation & Completed \\
+            4 & Methodology (scheme) design & Completed \\
+            5 & Implementation: content binding + collision demo & In progress \\
+            6 & VideoSeal integration + full attack evaluation & Pending \\
+            7 & Dissertation writing & In progress \\
+            \bottomrule
+        \end{tabularx}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Planned Timeline}
+    \begin{itemize}
+        \setlength{\itemsep}{10pt}
+        \item \textbf{Completed:} literature review, research gap, problem formulation, scheme design, binding-layer collision demo, VideoSeal run on one real video.
+        \item \textbf{Ongoing:} embedding the content-bound message \emph{through} VideoSeal; report writing.
+        \item \textbf{Pending:} full attack suite (VideoMarkBench PGD/Square/Triangle/splicing, WMCopier, WmForger); adaptive attack on the keyed binding; extending the survey set.
+        \item \textbf{Expected completion:} end of next semester.
+    \end{itemize}
+\end{frame}
+
+%================================================
+% 10. EXPECTED CONCLUSION
+%================================================
+\section{Expected Conclusion}
+
+\begin{frame}{Expected Conclusion}
+    \begin{itemize}
+        \setlength{\itemsep}{10pt}
+        \item A \textbf{training-free forgery defence} for deep-learning video watermarks.
+        \item Evidence that \textbf{keyed content binding} blocks the collision forgery that fully defeats keyless binding, while keeping genuine videos usable.
+        \item Characterisation of the \textbf{security--robustness--quality} trade-off.
+        \item Application: more \textbf{trustworthy provenance} for AI-generated video.
+    \end{itemize}
+\end{frame}
+
+%================================================
+% REFERENCES
+%================================================
+\begin{frame}[allowframebreaks]{References}
+    \footnotesize
+    \begin{thebibliography}{99}
+        \bibitem{ref1} Z.~Jiang et al., ``VideoMarkBench: Benchmarking Robustness of Video Watermarking,'' arXiv:2505.21620, 2025.
+        \bibitem{ref2} P.~Fernandez et al., ``Video Seal: Open and Efficient Video Watermarking,'' arXiv:2412.09492, 2024.
+        \bibitem{ref3} E.~Gesny and E.~Giboulot, ``Do Modern Post-Hoc Watermarking Methods Beat Broken-Arrows?,'' ACM IH\&MMSec, 2026.
+        \bibitem{ref4} T.~Zhou et al., ``MetaSeal: A Content-dependent Watermark for Safeguarding Image Attribution,'' arXiv:2509.10766, 2025.
+        \bibitem{ref5} Y.~Dong et al., ``WMCopier: Forging Invisible Image Watermarks on Arbitrary Images,'' NeurIPS, 2025.
+        \bibitem{ref6} X.~Zhao et al., ``Invisible Image Watermarks Are Provably Removable Using Generative AI,'' NeurIPS, 2024.
+        \bibitem{ref7} J.~Zhu et al., ``HiDDeN: Hiding Data With Deep Networks,'' ECCV, 2018.
+        \bibitem{ref8} L.~Struppek et al., ``Learning to Break Deep Perceptual Hashing: The Use Case NeuralHash,'' ACM FAccT, 2022.
+    \end{thebibliography}
+\end{frame}
+
+%================================================
+% THANK YOU
+%================================================
+\begin{frame}
+    \centering
+    \vspace{1.5cm}
+    \Huge \textbf{Thank You}
+    \vspace{0.5cm}
+
+    \large Questions and Discussion
+\end{frame}
+
+\end{document}
